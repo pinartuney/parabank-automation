@@ -1,6 +1,7 @@
 package pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -31,18 +32,25 @@ public class OpenAccountPage {
         new Select(turListesi).selectByVisibleText(accountType);
 
 
+        wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(
+                By.cssSelector("#fromAccountId option"),0));
+
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.cssSelector("input[value='Open New Account']"))).click();
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//h1[contains(text(),'Account Opened')]")));
+       try {
+           wait.until(ExpectedConditions.visibilityOfElementLocated(
+                   By.xpath("//h1[contains(text(), 'Account Opened')]")));
+
+       } catch (TimeoutException e){
+           System.out.println("HESAP AÇMA SAYFASI: " + driver.findElement(By.tagName("body")).getText());
+           throw e;
+       }
 
         return wait.until(ExpectedConditions.visibilityOfElementLocated(
                 By.id("newAccountId"))).getText();
 
 
     }
-
-
 
 }

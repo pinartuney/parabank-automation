@@ -2,6 +2,7 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import utils.ConfigReader;
 
 public class RegisterPage {
 
@@ -12,7 +13,7 @@ public class RegisterPage {
 
     }
     public void  open(){
-        driver .get("https://parabank.parasoft.com/parabank/register.htm");
+        driver.get(ConfigReader.get("base.url")+"/register.htm");
 
     }
     public void register(String username) {

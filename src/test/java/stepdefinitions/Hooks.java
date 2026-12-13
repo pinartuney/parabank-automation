@@ -8,6 +8,8 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+import utils.ConfigReader;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,7 +24,11 @@ public class Hooks {
 
     @Before
     public void setUp(){
-        context.setDriver(new ChromeDriver());
+        ChromeOptions options = new ChromeOptions();
+        if (Boolean.parseBoolean(ConfigReader.get("headless"))) {
+            options.addArguments("--headless=new", "--window-size=1920,1080");
+        }
+        context.setDriver(new ChromeDriver(options));
     }
 
     @After
