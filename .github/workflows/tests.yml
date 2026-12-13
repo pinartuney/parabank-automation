@@ -1,0 +1,36 @@
+name : UI Tests
+
+on:
+  push:
+    branches: [main]
+    pull_request:
+      workflow_dispatch:
+
+
+jobs:
+  test:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Kodu indir
+         uses: actions/checkout@v4
+
+       - name: Java 21 kur
+         uses: actions/setup-java@v4
+         with:
+           distribution: temurin
+           java-version: '21'
+           cache: maven
+
+       - name: Testleri calistir (headless)
+         run: mvn test -Dtest=RunCucumberTest -Dheadless=true
+
+       - name: Raporu sakla
+         if: always()
+         uses: actions/upload-artifact@v4
+         with:
+           name: cucumber-report
+           path: |
+             target/cucumber-reports
+             target/screenshots
+           if-no-files-found: ignore
+
