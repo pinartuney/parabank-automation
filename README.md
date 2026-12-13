@@ -1,5 +1,7 @@
 # ParaBank UI Otomasyon Projesi
 
+[![UI Tests](https://github.com/pinartuney/parabak-automation/actions/workflows/tests.yml/badge.svg)](https://github.com/pinartuney/parabank-automation/actions/workflows/tests.yml)
+
 [ParaBank](https://parabank.parasoft.com) demo bankacılık sitesi için hazırlanmış arayüz (UI) test otomasyon projesi.
 Selenium WebDriver, Cucumber (BDD), JUnit 5 ve Maven kullanılarak geliştirildi.
 
