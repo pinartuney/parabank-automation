@@ -7,11 +7,13 @@ Selenium WebDriver, Cucumber (BDD), JUnit 5 ve Maven kullanılarak geliştirildi
 
 ## Neler test ediliyor?
 
-- **Kayıt:** Her çalıştırmada benzersiz bir kullanıcı adıyla yeni kullanıcı kaydı
-- **Hesap açma:** Kayıtlı kullanıcının yeni bir SAVINGS hesabı açması
+- **Kayıt:** Her çalıştırmada benzersiz bir kullanıcı adıyla yeni kullanıcı kaydı.
+- **Hesap açma:** Kayıtlı kullanıcının yeni bir SAVINGS hesabı açması.
 - **Para transferi:** İki hesabın bakiyesi transferden önce ve sonra okunur,
   hesaplanan değerle karşılaştırılır (eski bakiye - tutar, eski bakiye + tutar).
-  Senaryo, `Scenario Outline` ile 10, 50 ve 250 tutarlarıyla çalışır
+  Senaryo, `Scenario Outline` ile 10, 50 ve 250 tutarlarıyla çalışır.
+- **Hatalı giriş (negatif senaryo):** Kayıtlı olmayan, her çalışmada rastgele üretilen
+  bir kullanıcı adı ve şifreyle girişin rededildiği ve hata mesajının göründüğü doğrulanır.
 
 ## Kullanılan teknolojiler
 
@@ -60,6 +62,7 @@ mvn test -Dtest=RunCucumberTest -Dcucumber.filter.tags=@regression
 ## Bilinen sınırlamalar
 
 ParaBank herkese açık, paylaşılan bir demo sitedir ve davranışı zaman zaman tutarsız olabilir.
-Örneğin rastgele kullanıcı adı ve şifreyle girişe izin verdiği için hatalı giriş (negatif login)
-senaryosu projeye eklenmedi. Testler her çalıştırmada kendi verisini oluşturacak şekilde tasarlandı.
+Proje geliştirilirken bir gün rastgele bilgilerle girişin kabul edildiği gözlemlendi, ancak 
+sonraki 5 denemede aynı davranış tekrarlanamadı. Bu nedenle hatalı giriş testi her çalıştırmada
+benzersiz bir kullanıcı adı üretilerek yazıldı. Tüm testler kendi verisini oluşturacak şekilde tasarlandı.
 
